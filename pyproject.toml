@@ -1,0 +1,25 @@
+[project]
+name = "imsi-catcher"
+version = "0.1.0"
+description = "This program show you IMSI numbers of cellphones around you."
+readme = "README.md"
+license-files = [ "LICENSE" ]
+authors = [
+    { name = "Oros", email = "xxx+Oros42@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "importlib>=1.0.4",
+    "numpy>=2.5.5",
+    "scapy>=2.8.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+imsi-catcher = "imsi_catcher.simple_IMSI_catcher:main"
+immediate-assignment-catcher = "imsi_catcher.immediate_assignment_catcher:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
