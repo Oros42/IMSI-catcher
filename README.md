@@ -73,7 +73,7 @@ We use `grgsm_livemon` to decode GSM signals and `imsi-catcher` to find IMSIs.
 imsi-catcher -h
 ```
 ```
-Usage: simple_IMSI-catcher.py: [options]
+Usage: imsi-catcher: [options]
 
 Options:
   -h, --help            show this help message and exit
