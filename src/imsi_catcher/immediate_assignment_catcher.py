@@ -39,7 +39,7 @@ def find_assignment(x):
 
 
 
-	GSMTAP	81	(CCCH) (RR) Immediate Assignment 
+	GSMTAP	81	(CCCH) (RR) Immediate Assignment
 	0000   00 00 00 00 00 00 00 00 00 00 00 00 08 00 45 00
 	0010   00 43 07 02 40 00 40 11 35 a6 7f 00 00 01 7f 00
 	0020   00 01 b7 29 12 79 00 2f fe 42 02 04 01 00 00 00
@@ -47,7 +47,7 @@ def find_assignment(x):
 	0040   09 00 03 b1 01 00 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b
 	0050   2b
 
-	
+
 	0x3e = 0x41
 	0100 0... = SDCCH/8 + SACCH/C8 or CBCH (SDCCH/8): 8
 	Subchannel: 0
@@ -116,11 +116,12 @@ def find_assignment(x):
 				print("{}\t; {}\t\t; {}\t\t; {}\t\t\t; {}".format(sdcch, subchannel, timeslot, hopping_channel, arfcn))
 				pass
 
-			
-parser = OptionParser(usage="%prog: [options]")
-parser.add_option("-i", "--iface", dest="iface", default="lo", help="Interface (default : lo)")
-parser.add_option("-p", "--port", dest="port", default="4729", type="int", help="Port (default : 4729)")
-(options, args) = parser.parse_args()
 
-print("SDCCH\t; Subchannel\t; Timeslot\t; HoppingChannel\t; ARFCN")
-sniff(iface=options.iface, filter="port {} and not icmp and udp".format(options.port), prn=find_assignment, store=0)
+def main() -> None:
+	parser = OptionParser(usage="%prog: [options]")
+	parser.add_option("-i", "--iface", dest="iface", default="lo", help="Interface (default : lo)")
+	parser.add_option("-p", "--port", dest="port", default="4729", type="int", help="Port (default : 4729)")
+	(options, args) = parser.parse_args()
+
+	print("SDCCH\t; Subchannel\t; Timeslot\t; HoppingChannel\t; ARFCN")
+	sniff(iface=options.iface, filter="port {} and not icmp and udp".format(options.port), prn=find_assignment, store=0)

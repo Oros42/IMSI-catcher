@@ -20,8 +20,16 @@ This program shows you IMSI numbers, country, brand and operator of cellphones a
 - [OsmocomBB phone](https://osmocom.org/projects/baseband/wiki/Phones)  
 - [HackRF](https://greatscottgadgets.com/hackrf/)  
 - [BladeRF](https://www.nuand.com/bladerf-2-0-micro/)  
-  
-## Setup
+
+## Install
+
+You can install IMSI-Catcher easily using popular Python package managers such as `pipx` or `uv`. We strongly recommend using `uv` as it provides a combination of excellent speed and safety for your installations.
+
+```sh
+uv tool install git+https://github.com/Oros42/IMSI-catcher.git
+```
+
+## Manual setup
 
 ```bash
 git clone https://github.com/Oros42/IMSI-catcher.git
@@ -59,13 +67,13 @@ Run all `grgsm_*` in this docker.
 
 ## Usage
 
-We use `grgsm_livemon` to decode GSM signals and `simple_IMSI-catcher.py` to find IMSIs.  
+We use `grgsm_livemon` to decode GSM signals and `imsi-catcher` to find IMSIs.  
   
 ```bash
-python3 simple_IMSI-catcher.py -h
+imsi-catcher -h
 ```
 ```
-Usage: simple_IMSI-catcher.py: [options]
+Usage: imsi-catcher: [options]
 
 Options:
   -h, --help            show this help message and exit
@@ -88,7 +96,7 @@ Open 2 terminals.
   
 In terminal 1  
 ```bash
-sudo python3 simple_IMSI-catcher.py -s
+sudo imsi-catcher -s
 ```
   
 In terminal 2  
@@ -158,7 +166,7 @@ sudo apt install python-decouple python3-mysqldb
 ```
   
 ```bash
-sudo python3 simple_IMSI-catcher.py -s --mysql
+sudo imsi-catcher -s --mysql
 ```
 
 ### scan-and-livemon (no longer used)
@@ -171,7 +179,7 @@ python3 scan-and-livemon
   
 In terminal 2  
 ```bash
-python3 simple_IMSI-catcher.py
+imsi-catcher
 ```
 
 # Links
@@ -186,4 +194,4 @@ Realtek RTL2832U : https://osmocom.org/projects/sdr/wiki/rtl-sdr and http://doc.
 # Donate
 
 To support my work, a tipee would be nice ;-)  
-https://liberapay.com/Oros/  
+https://liberapay.com/Oros/

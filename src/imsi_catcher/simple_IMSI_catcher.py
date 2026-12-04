@@ -566,7 +566,7 @@ def find_imsi_from_pkt(p):
     find_imsi(udpdata)
 
 
-if __name__ == "__main__":
+def main() -> None:
     imsitracker = tracker()
     parser = OptionParser(usage="%prog: [options]")
     parser.add_option("-a", "--alltmsi", action="store_true", dest="show_all_tmsi", help="Show TMSI who haven't got IMSI (default  : false)")
@@ -616,3 +616,7 @@ if __name__ == "__main__":
     else:
         imsitracker.header()
         udpserver(port=options.port, prn=find_imsi)
+
+
+if __name__ == "__main__":
+    main()
